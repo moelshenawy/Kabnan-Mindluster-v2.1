@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "api": "json-server --watch db.json --port 4000",
+    "api:render": "node scripts/render-api-start.cjs",
     "dev:all": "concurrently \"npm run api\" \"npm run dev\"",
     "test": "vitest run",
     "test:watch": "vitest"

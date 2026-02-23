@@ -4,8 +4,10 @@ import seedDb from "../../db.json";
 import { matchesTaskSearch } from "@/lib/taskMatching";
 import { isTaskColumn, isTaskPriority } from "@/types/task";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000";
+
 export const apiClient = axios.create({
-  baseURL: "http://localhost:4000",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
