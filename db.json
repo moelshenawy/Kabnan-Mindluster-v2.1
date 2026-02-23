@@ -102,7 +102,7 @@
       "description": "This is task 2 in the In Progress column for the Kanban assessment board.",
       "column": "in_progress",
       "priority": "medium",
-      "order": 2000
+      "order": 1500
     },
     {
       "id": 15,
@@ -215,14 +215,6 @@
       "column": "review",
       "priority": "low",
       "order": 4000
-    },
-    {
-      "id": 29,
-      "title": "Review Task 5",
-      "description": "This is task 5 in the Review column for the Kanban assessment board.",
-      "column": "review",
-      "priority": "medium",
-      "order": 5000
     },
     {
       "id": 30,
