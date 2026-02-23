@@ -1,6 +1,6 @@
 # Kanban ToDo Dashboard
 
-A Next.js App Router + JavaScript/JSX Kanban board with local json-server API, React Query caching/mutations, Material UI layout, and drag-and-drop task movement.
+A Next.js App Router + JavaScript/JSX Kanban board with Railway-hosted json-server API, React Query caching/mutations, Material UI layout, and drag-and-drop task movement.
 
 ## Prerequisites
 
@@ -13,15 +13,7 @@ A Next.js App Router + JavaScript/JSX Kanban board with local json-server API, R
 npm install
 ```
 
-## Run API only
-
-```bash
-npm run api
-```
-
-The mock API is served at `http://localhost:4000/tasks` from `db.json`.
-
-## Run app only
+## Run frontend locally
 
 ```bash
 npm run dev
@@ -29,10 +21,10 @@ npm run dev
 
 The app runs at `http://localhost:3000`.
 
-## Run app + API together
+Create `.env.local` first:
 
 ```bash
-npm run dev:all
+NEXT_PUBLIC_API_BASE_URL=https://kabnan-mindluster-v21-production.up.railway.app
 ```
 
 ## Run tests
@@ -48,7 +40,7 @@ npm run test
 | Next.js App Router + JavaScript/JSX | `app/` router and JavaScript project setup                            |
 | Material UI layout/components       | Top bar, board columns, dialogs, cards, responsive grid               |
 | React Query architecture            | `useInfiniteTasks`, `useCreateTask`, `useUpdateTask`, `useDeleteTask` |
-| Local mock API with json-server     | `db.json` + `npm run api` at port `4000`                              |
+| Railway json-server backend         | `db.json` served by Railway (`npm run api:railway`)                   |
 | CRUD                                | Add/Edit/Delete task dialogs and mutations                            |
 | Drag and drop                       | `@dnd-kit` with cross-column move + same-column reorder               |
 | Optimistic updates                  | Create/Delete/Update (including drag-drop column/order changes)       |
@@ -57,7 +49,7 @@ npm run test
 
 ## API Details
 
-- Base URL: `http://localhost:4000`
+- Base URL: `NEXT_PUBLIC_API_BASE_URL`
 - Endpoint: `GET /tasks`
 - Column filter: `?column=backlog`
 - Search: `&q=searchTerm`
@@ -66,15 +58,9 @@ npm run test
 
 ## Deployment (Railway Backend + Vercel Frontend)
 
-### Local mode (unchanged)
-
-1. `npm run api` runs json-server at `http://localhost:4000`.
-2. `npm run dev` runs Next.js at `http://localhost:3000`.
-3. `npm run dev:all` runs both.
-
 ### Deploy backend to Railway (json-server)
 
-This project keeps the mock backend as `json-server` with the same `db.json`-based behavior used locally.
+This project keeps the backend as `json-server` and serves `db.json` on Railway.
 
 **Railway service configuration (backend-only service):**
 
@@ -84,14 +70,14 @@ This project keeps the mock backend as `json-server` with the same `db.json`-bas
 
 **Notes**
 
-- Railway injects `PORT`; the server binds to `0.0.0.0:$PORT` via the `api:railway` script.
+- Railway injects `PORT`; `api:railway` binds `0.0.0.0:$PORT`.
 - Use the generated Railway public URL as the frontend API base URL (e.g. `https://your-service.up.railway.app`).
 
 ### Deploy frontend to Vercel
 
 1. Import the same repo into Vercel.
 2. Add env var in Vercel:
-3. `NEXT_PUBLIC_API_BASE_URL=https://<your-railway-service>.up.railway.app`
+3. `NEXT_PUBLIC_API_BASE_URL=https://kabnan-mindluster-v21-production.up.railway.app`
 4. Deploy.
 
 ### Railway data note

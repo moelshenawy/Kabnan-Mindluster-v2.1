@@ -4,7 +4,27 @@ import seedDb from "../../db.json";
 import { matchesTaskSearch } from "@/lib/taskMatching";
 import { isTaskColumn, isTaskPriority } from "@/types/task";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000";
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const OFFLINE_FALLBACK_ENABLED = !IS_PRODUCTION;
+const DEFAULT_API_BASE_URL = "https://kabnan-mindluster-v21-production.up.railway.app";
+
+function resolveApiBaseUrl() {
+  const configuredBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+
+  if (configuredBaseUrl) {
+    return configuredBaseUrl.replace(/\/+$/, "");
+  }
+
+  if (IS_PRODUCTION) {
+    throw new Error(
+      "Missing NEXT_PUBLIC_API_BASE_URL in production. Set it to your Railway API URL.",
+    );
+  }
+
+  return DEFAULT_API_BASE_URL;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -37,6 +57,10 @@ function isCancellationError(error) {
 }
 
 function shouldUseOfflineFallback(error) {
+  if (!OFFLINE_FALLBACK_ENABLED) {
+    return false;
+  }
+
   if (!axios.isAxiosError(error)) {
     return false;
   }
