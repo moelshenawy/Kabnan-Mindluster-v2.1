@@ -64,7 +64,7 @@ npm run test
 - Pagination: `&_page=1&_limit=10`
 - Sorting: `&_sort=order&_order=asc`
 
-## Deployment (Render Backend + Vercel Frontend)
+## Deployment (Railway Backend + Vercel Frontend)
 
 ### Local mode (unchanged)
 
@@ -72,23 +72,22 @@ npm run test
 2. `npm run dev` runs Next.js at `http://localhost:3000`.
 3. `npm run dev:all` runs both.
 
-### Deploy backend to Render (json-server unchanged)
+### Deploy backend to Railway (json-server unchanged)
 
-1. Create a Render Web Service from this repo.
+1. Create a Railway service from this repo.
 2. Build Command: `npm install`
-3. Start Command: `npm run api:render`
-4. Render provides `PORT`; json-server will bind `0.0.0.0:$PORT`.
-5. Use the generated Render URL (example: `https://mind-luster-api.onrender.com`).
+3. Start Command: `npm run api:railway`
+4. Railway provides `PORT`; json-server will bind `0.0.0.0:$PORT`.
+5. Use the generated Railway URL (example: `https://your-service.up.railway.app`).
 
 ### Deploy frontend to Vercel
 
 1. Import the same repo into Vercel.
 2. Add env var in Vercel:
-3. `NEXT_PUBLIC_API_BASE_URL=https://mind-luster-api.onrender.com`
+3. `NEXT_PUBLIC_API_BASE_URL=https://<your-railway-service>.up.railway.app`
 4. Deploy.
 
-### Render Free tier note
+### Railway data note
 
-1. Free Web Services can spin down on idle.
-2. Local filesystem is ephemeral on free hosting.
-3. `db.json` demo data may reset after restart/redeploy.
+1. Without a persistent volume, Railway service filesystem can reset on restart/redeploy.
+2. `db.json` demo data may reset after restart/redeploy in that setup.
